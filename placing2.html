@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAZTAL | Place Your Order</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #FDF6E3;
+    color: #1C3A2D;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(135deg, #1C3A2D, #3F5C45);
+    padding: 30px;
+    text-align: center;
+    color: #FDF6E3;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+    font-style: italic;
+    letter-spacing: 4px;
+}
+
+.container {
+    width: 90%;
+    max-width: 700px;
+    margin: 50px auto;
+    background-color: #FCF8F2;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 12px 25px rgba(28,58,45,0.2);
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin: 12px 0 6px;
+    font-size: 15px;
+    text-align: left;
+}
+
+input, select, textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #DDD6C5;
+    background-color: #FDF6E3;
+    font-size: 15px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+button {
+    background: linear-gradient(135deg, #3F5C45, #556B57);
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.payment-label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    width: 100%;
+    padding: 10px;
+    background-color: #FDF6E3;
+    border-radius: 10px;
+}
+
+.payment-label input[type="radio"] {
+    margin: 0;
+    width: auto;
+}
+
+.pay-logo {
+    width: 45px;
+    height: auto;
+}
+
+#processing {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    text-align: center;
+    padding-top: 150px;
+    z-index: 999;
+}
+
+#success {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    text-align: center;
+    padding-top: 180px;
+    z-index: 1000;
+}
+
+.tick {
+    width: 100px;
+    height: 100px;
+    background: #28a745;
+    border-radius: 50%;
+    margin: auto;
+    position: relative;
+    animation: pop 0.6s ease;
+}
+
+.tick:after {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 48px;
+    width: 25px;
+    height: 12px;
+    border-left: 5px solid white;
+    border-bottom: 5px solid white;
+    transform: rotate(-45deg);
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+#thankYou {
+    display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>PAZTAL</h1>
+</header>
+
+<div class="container">
+
+<form id="orderForm">
+
+<h2>Place Your Order</h2>
+
+<label>Full Name</label>
+<input type="text" required>
+
+<label>Email</label>
+<input type="email" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone" maxlength="10" required>
+<small id="phoneError" style="color:red; display:none;">Enter valid 10 digit phone number</small>
+
+<label>Address</label>
+<textarea required></textarea>
+
+<label>Select Payment Method</label>
+
+<label class="payment-label">
+<input type="radio" id="gpay" name="payment" required>
+<img src="https://cdn-icons-png.flaticon.com/512/6124/6124998.png" class="pay-logo">
+Google Pay
+</label>
+
+<label class="payment-label">
+<input type="radio" id="card" name="payment">
+<img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" class="pay-logo">
+Credit / Debit Card
+</label>
+
+<label class="payment-label">
+<input type="radio" id="cod" name="payment">
+Cash on Delivery
+</label>
+
+<div id="gpayBox" style="display:none;">
+<label>UPI ID</label>
+<input type="text" id="upi">
+</div>
+
+<div id="cardBox" style="display:none;">
+<label>Card Number</label>
+<input type="text" id="cardno" maxlength="16">
+
+<label>CVV</label>
+<input type="password" id="cvv" maxlength="3">
+</div>
+
+<button type="submit">Place Order</button>
+
+</form>
+
+<div id="thankYou">
+<h2>Thank You!</h2>
+<p>Your order has been placed successfully.</p>
+<a href="test.html">Back to Home</a>
+</div>
+
+</div>
+
+<div id="processing">
+<h2>Processing Payment...</h2>
+
+<video width="300" autoplay muted>
+<source src="https://cdn.pixabay.com/vimeo/458774679/payment-50861.mp4" type="video/mp4">
+</video>
+
+<p>Please wait</p>
+</div>
+
+<div id="success">
+<div class="tick"></div>
+<h2>Payment Successful!</h2>
+</div>
+
+<script>
+
+// PHONE VALIDATION
+document.getElementById("phone").addEventListener("input", function () {
+
+    this.value = this.value.replace(/[^0-9]/g, '');
+
+    if (this.value.length !== 10) {
+        document.getElementById("phoneError").style.display = "block";
+    } else {
+        document.getElementById("phoneError").style.display = "none";
+    }
+
+});
+
+// PAYMENT OPTION TOGGLE
+document.getElementById("gpay").addEventListener("change", function(){
+document.getElementById("gpayBox").style.display = "block";
+document.getElementById("cardBox").style.display = "none";
+});
+
+document.getElementById("card").addEventListener("change", function(){
+document.getElementById("cardBox").style.display = "block";
+document.getElementById("gpayBox").style.display = "none";
+});
+
+document.getElementById("cod").addEventListener("change", function(){
+document.getElementById("gpayBox").style.display = "none";
+document.getElementById("cardBox").style.display = "none";
+});
+
+// FORM SUBMIT
+document.getElementById("orderForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let phone = document.getElementById("phone").value;
+
+if (phone.length !== 10) {
+    alert("Phone number must be exactly 10 digits");
+    return;
+}
+
+let payment = document.querySelector('input[name="payment"]:checked');
+
+if(!payment){
+alert("Select payment method");
+return;
+}
+
+// GOOGLE PAY
+if(document.getElementById("gpay").checked){
+
+let upi = document.getElementById("upi").value;
+
+if(upi == ""){
+alert("Enter UPI ID");
+return;
+}
+
+startProcessing();
+return;
+}
+
+// DEBIT CARD PROCESSING (NEW)
+if(document.getElementById("card").checked){
+
+let cardno = document.getElementById("cardno").value;
+let cvv = document.getElementById("cvv").value;
+
+if(cardno.length !== 16){
+alert("Enter valid 16 digit card number");
+return;
+}
+
+if(cvv.length !== 3){
+alert("Enter valid 3 digit CVV");
+return;
+}
+
+startProcessing();
+return;
+}
+
+// COD
+if(document.getElementById("cod").checked){
+alert("Order placed with Cash on Delivery");
+finishOrder();
+}
+
+});
+
+// COMMON PROCESSING FUNCTION
+function startProcessing(){
+
+document.getElementById("processing").style.display = "block";
+
+setTimeout(function(){
+
+document.getElementById("processing").style.display = "none";
+document.getElementById("success").style.display = "block";
+
+}, 4000);
+
+setTimeout(function(){
+
+document.getElementById("success").style.display = "none";
+finishOrder();
+
+}, 6000);
+
+}
+
+function finishOrder(){
+document.getElementById("orderForm").style.display = "none";
+document.getElementById("thankYou").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>

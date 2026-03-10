@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Reviews | PAZTAL</title>
+<style>
+/* ---------- Global ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+    background-color: #FDF6E3; /* Cream background */
+    color: #1C3A2D; /* Dark green text */
+}
+
+/* ---------- Container ---------- */
+.reviews-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* ---------- Header ---------- */
+.reviews-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.reviews-header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #1C3A2D; /* Dark green */
+}
+
+.store-name {
+    font-size: 18px;
+    color: #556B57; /* Muted green */
+}
+
+.rating-summary {
+    margin-top: 15px;
+}
+
+.rating-score {
+    font-size: 48px;
+    font-weight: bold;
+    color: #D4AF37; /* Gold accent */
+}
+
+.stars {
+    color: #D4AF37; /* Gold stars */
+    font-size: 20px;
+}
+
+/* ---------- Reviews Grid ---------- */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.review-card {
+    background: #FCF8F2; /* Light cream card */
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(28,58,45,0.2);
+    border: 1px solid #DDD6C5;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(28,58,45,0.4);
+}
+
+.review-card h3 {
+    margin: 10px 0;
+    font-size: 18px;
+    color: #1C3A2D;
+}
+
+.review-text {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #555; /* Muted dark text */
+}
+
+.review-author {
+    font-size: 14px;
+    font-weight: bold;
+    color: #556B57;
+}
+
+/* ---------- Call to Action ---------- */
+.review-cta {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #FCF8F2;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(28,58,45,0.2);
+    margin-bottom: 40px;
+    border: 1px solid #DDD6C5;
+}
+
+.review-cta h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #1C3A2D;
+}
+
+.review-cta p {
+    margin-bottom: 20px;
+    color: #556B57;
+}
+
+.review-button {
+    padding: 14px 32px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #3F5C45, #556B57);
+    color: #FDF6E3;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.review-button:hover {
+    background: linear-gradient(135deg, #556B57, #3F5C45);
+    transform: translateY(-2px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+    .reviews-header h1 {
+        font-size: 28px;
+    }
+
+    .review-cta h2 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+<body>
+
+<section class="reviews-container">
+    <header class="reviews-header">
+        <h1>Customer Reviews</h1>
+        <p class="store-name"><i>PAZTAL</i></p>
+        <div class="rating-summary">
+            <span class="rating-score">4.8</span>
+            <span class="stars">?????</span>
+            <p>Based on 1,200+ verified reviews</p>
+        </div>
+    </header>
+
+    <div class="reviews-grid">
+
+        <div class="review-card">
+            <div class="stars">?????</div>
+            <h3>Exceptional Quality and Fit</h3>
+            <p class="review-text">
+                The suits are impeccably tailored and feel premium. Perfect for business meetings and long workdays.
+            </p>
+            <p class="review-author">Joanna Jo. – Corporate Consultant</p>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">?????</div>
+            <h3>Professional Service</h3>
+            <p class="review-text">
+                The staff helped me choose the perfect outfit. Alterations were quick and flawless.
+            </p>
+            <p class="review-author">Akash Deep. – Marketing Director</p>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">?????</div>
+            <h3>Great Business Wear Selection</h3>
+            <p class="review-text">
+                High-quality professional clothing with a wide range of styles. Highly recommended.
+            </p>
+            <p class="review-author">Adarsh As. – Financial Analyst</p>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">?????</div>
+            <h3>Comfort Meets Style</h3>
+            <p class="review-text">
+                Stylish, comfortable, and durable clothing. Ideal for long office hours.
+            </p>
+            <p class="review-author">Daniel Sogy. – Project Manager</p>
+        </div>
+
+    </div>
+
+    <div class="review-cta">
+        <h2>Share Your Experience</h2>
+        <p>Your feedback helps us improve and serve you better.</p>
+        <button class="review-button" onclick="window.location.href='customerreview2.html'">
+            Leave a Review
+        </button>
+    </div>
+</section>
+
+</body>
+</html>
